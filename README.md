@@ -11,6 +11,16 @@ The codes were rewritten and modified from https://raytracing.github.io/books/Ra
 3. Linear algebra for undergrad students.
 
 
+**Conda Environment Setup:**
+```bash
+conda create -n raytracing python=3.12 -y
+conda activate raytracing
+conda install numpy pillow -y
+pip install progressbar2
+python main.py
+```
+
+
 **Class assignment**
 
 1. Modify 'find_intersection()' to render a square with arbitrary size and location using different 't' and 'Interval'. Save your render result as "week03-1.png". Submit the rendered image and your modified code. 
