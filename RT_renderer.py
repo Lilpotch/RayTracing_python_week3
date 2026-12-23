@@ -8,14 +8,30 @@ import RT_pbar
 def find_intersection(rGen_ray, iInterval):
 
     #(1.),(2.) Edit codes here 
-    t = 2.0
-    iInterval = rtu.Interval(-3.0,3.0)
-    if (iInterval.surrounds(rGen_ray.at(t).x())):
-        if (iInterval.surrounds(rGen_ray.at(t).y())):
+    """
+    #(1.0)
+    t = 1.0
+    interval_x = rtu.Interval(0.5, 2.5)
+    interval_y = rtu.Interval(-1.0, 1.0)
+
+    if (interval_x.surrounds(rGen_ray.at(t).x())):
+        if (interval_y.surrounds(rGen_ray.at(t).y())):
             return True
 
     return False
-
+    """
+    #(2.0)
+    squares = [
+        (1.0, rtu.Interval(-10.0, -4.0), rtu.Interval(-2.0, 4.0)),
+        (2.0, rtu.Interval(-2.0, 2.0), rtu.Interval(-8.0, -4.0)),
+        (3.0, rtu.Interval(6.0, 18.0), rtu.Interval(2.0, 14.0))
+    ]
+    for t, interval_x, interval_y in squares:
+        hit_pt = rGen_ray.at(t)
+        if interval_x.surrounds(hit_pt.x()) and interval_y.surrounds(hit_pt.y()):
+            return True
+        
+    return False
 def background_color(rGen_ray):
     unit_direction = rtu.Vec3.unit_vector(rGen_ray.getDirection())
     a = (unit_direction.y() + 1.0)*0.5
@@ -44,14 +60,18 @@ class Renderer():
 
                 pixel_color = rtu.Color(0,0,0)
                 # (1.),(2.)shoot a ray at the pixel center
-                generated_ray = self.camera.get_center_ray(i, j)
+                #generated_ray = self.camera.get_center_ray(i, j)
 
                 # (3.)shoot a ray at a random location inside the pixel
+                #generated_ray = self.camera.get_ray(i, j)
 
 
                 # (4.)shoot multiple rays at random locations inside the pixel
+                for s in range(self.camera.samples_per_pixel):
+                    generated_ray = self.camera.get_ray(i, j)
+                    pixel_color = pixel_color + get_color(generated_ray)
 
-                pixel_color = get_color(generated_ray)
+                #pixel_color = get_color(generated_ray)
                 self.camera.write_to_film(i, j, pixel_color)
                 renderbar.update(k)
                 k = k+1

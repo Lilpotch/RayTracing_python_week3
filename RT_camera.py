@@ -67,7 +67,7 @@ class Camera:
         scale = 1.0
 
         # (4.) scaling with samples_per_pixel
-        scale = 1.0
+        scale = 1.0 / self.samples_per_pixel
     
         r = cPixelColor.r()*scale
         g = cPixelColor.g()*scale
