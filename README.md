@@ -21,4 +21,9 @@ The codes were rewritten and modified from https://raytracing.github.io/books/Ra
 
 4. Generate random rays at the same pixel using 'get_ray()' and 'samples_per_pixel'. The result from 'get_color()' is then accumulated to 'pixel_color' and scaled in 'write_to_film()'. See the difference between (3.) and (4.). Save your render result as "week03-4.png". Submit the rendered image and your modified code.
 
-5. Draw Class diagram of the codes. 
+5. Draw Class diagram of the codes.
+
+**Class assignment answers:**
+- [Google Doc (Answers & Explanations)](https://docs.google.com/document/d/1lNIsjjkH8EsgxgaP7UMcgL0zrU0_jsNZksAX4v6EX3k/edit?usp=sharing) 
+
+
